@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Omukambisi Logistics logo</title>
+  <desc id="desc">A road leading into a rising logistics arrow</desc>
+  <rect width="128" height="128" rx="28" fill="#123e59"/>
+  <path d="M23 84h82v11H23z" fill="#d8a93a"/>
+  <path d="M31 76h66l-9-27H43z" fill="#2ca58d"/>
+  <path d="M56 101h16L68 57H60z" fill="#f7f9fb"/>
+  <path d="M64 24 93 53H76v23H52V53H35z" fill="#f7f9fb"/>
+  <circle cx="38" cy="98" r="9" fill="#123e59" stroke="#f7f9fb" stroke-width="5"/>
+  <circle cx="90" cy="98" r="9" fill="#123e59" stroke="#f7f9fb" stroke-width="5"/>
+</svg>
