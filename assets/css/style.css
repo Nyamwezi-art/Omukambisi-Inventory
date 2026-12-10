@@ -158,3 +158,12 @@ body {
   body { background: #fff; }
   .card, .receipt-box, .public-invoice-card { box-shadow: none !important; border: 1px solid #ccc; }
 }
+
+/* Dashboard refinements: restrained motion and clearer operational hierarchy. */
+.dash-metric-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;box-shadow:0 5px 18px rgba(31,55,75,.045)}
+.dash-metric-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,55,75,.09)}
+.dash-panel{box-shadow:0 5px 18px rgba(31,55,75,.04)}
+.dash-panel-head{padding:1.05rem 1.15rem .9rem}
+.dash-titlebar h2{letter-spacing:-.035em}
+.dash-kicker{letter-spacing:.15em}
+@media(max-width:575px){.dash-titlebar{padding-bottom:1rem}.dash-panel-head{padding:.85rem}.dash-panel-head .btn{font-size:.72rem}}
