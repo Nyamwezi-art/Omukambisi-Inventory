@@ -10,7 +10,16 @@ if (session_status() === PHP_SESSION_NONE) {
 /** The currently logged-in user as an array, or null. */
 function current_user(): ?array {
     $user = $_SESSION['user'] ?? null;
-    if (!is_array($user)) {
+    $required = ['user_id', 'full_name', 'role'];
+    if (!is_array($user) || array_diff($required, array_keys($user)) !== []) {
+        unset($_SESSION['user']);
+        return null;
+    }
+    if (!is_numeric($user['user_id']) || (int)$user['user_id'] < 1 || !is_string($user['full_name']) || trim($user['full_name']) === '') {
+        unset($_SESSION['user']);
+        return null;
+    }
+    if (!in_array($user['role'], ['admin', 'storekeeper', 'sales'], true)) {
         unset($_SESSION['user']);
         return null;
     }
@@ -41,7 +50,7 @@ function require_role(array $roles): void {
     }
 }
 
-/** True when the logged-in user has one of the given one of the given roles (for menus). */
+/** True when the logged-in user has one of the given roles (for menus). */
 function has_role(array $roles): bool {
     $u = current_user();
     return $u && in_array($u['role'], $roles, true);
