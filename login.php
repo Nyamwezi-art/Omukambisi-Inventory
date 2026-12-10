@@ -55,7 +55,7 @@ include __DIR__ . '/includes/header.php';
     <form method="post" action="login.php" autocomplete="off">
       <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
       <div class="mb-3">
-        <label class="form-label">Username</label>
+        <label class="form-label">Username or email</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-person"></i></span>
           <input type="text" name="username" class="form-control" required autofocus>
@@ -77,3 +77,4 @@ include __DIR__ . '/includes/header.php';
   </div>
 </div>
 <?php include __DIR__ . '/includes/footer.php'; ?>
+
