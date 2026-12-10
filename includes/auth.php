@@ -9,7 +9,12 @@ if (session_status() === PHP_SESSION_NONE) {
 
 /** The currently logged-in user as an array, or null. */
 function current_user(): ?array {
-    return $_SESSION['user'] ?? null;
+    $user = $_SESSION['user'] ?? null;
+    if (!is_array($user)) {
+        unset($_SESSION['user']);
+        return null;
+    }
+    return $user;
 }
 
 /** Redirect to the login page when nobody is logged in. */
@@ -36,7 +41,7 @@ function require_role(array $roles): void {
     }
 }
 
-/** True when the logged-in user has one of the given roles (for menus). */
+/** True when the logged-in user has one of the given one of the given roles (for menus). */
 function has_role(array $roles): bool {
     $u = current_user();
     return $u && in_array($u['role'], $roles, true);
